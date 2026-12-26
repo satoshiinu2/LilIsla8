@@ -1,6 +1,6 @@
 Package: com.satoshiinu.lilisla8
 Name: LilIsla8
-Version: 1.0.0
+Version: 1.1.0
 Architecture: iphoneos-arm
 Description: Dynamic Island for home-button iPhones: enables the island via a simple MobileGestalt editor in Settings, caps the expanded corner radius, and hides the square compact curtain. Adjustable from Settings.
 Maintainer: satoshiinu
