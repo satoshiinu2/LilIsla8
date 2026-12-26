@@ -2,7 +2,11 @@
 
 Dynamic Island for home-button iPhones (e.g. iPhone 8).
 
-![Dynamic Island on iPhone 8](docs/island.jpg)
+![Expanded Dynamic Island on iPhone 8](docs/expanded.jpg)
+
+| Compact (music) | Compact (timer) |
+| --- | --- |
+| ![Compact music](docs/compact-music.jpg) | ![Compact timer](docs/compact-timer.jpg) |
 
 Enables the island itself through a simple MobileGestalt editor in
 Settings — no VisibleIsland needed — and fixes the two shape problems
