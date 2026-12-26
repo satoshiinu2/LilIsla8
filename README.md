@@ -1,8 +1,13 @@
-# IslandRadiusFix8
+# LilIsla8
 
-Caps the corner radius of the expanded Dynamic Island so it stays a
-rounded rectangle instead of a capsule, on devices without a hardware
-island (e.g. iPhone 8 with [VisibleIsland](https://github.com/ethxnn88/visibleisland)).
+Dynamic Island for home-button iPhones (e.g. iPhone 8). Enables the
+island itself through a simple MobileGestalt editor in Settings (no
+VisibleIsland needed), caps the expanded corner radius so it stays a
+rounded rectangle instead of a capsule, and hides the square compact
+curtain.
+
+Formerly IslandRadiusFix8; renamed when it grew from a radius fix
+into a full island tweak.
 
 | Before | After |
 | --- | --- |
@@ -32,23 +37,37 @@ rewriting the radius from outside afterwards crashes SpringBoard
 
 ## Settings
 
-Settings → IslandRadiusFix8:
+Settings → LilIsla8:
 
-- **Enabled** — turn the tweak on or off.
-- **Fix Square Compact Island** — raise the compact curtain's
-  negative corner radius to half its height so the idle island stays
-  a pill instead of a square. On by default.
-- **Corner Radius Cap** — 0–80 pt, default 44. Changes apply the next
+- **Fix Expanded Island** — cap the expanded corner radius.
+- **Fix Square Compact Island** — hide the curtain view behind the
+  compact pill, whose negative corner radius renders as square
+  corners on non-notch devices. On by default.
+- **Expanded Corner Radius Cap** — 0–80 pt, default 44. Changes apply the next
   time the island expands; no respring needed. Values below about 18
   also affect the compact pill.
 
 ## Install
 
 Download the `.deb` for your jailbreak from
-[Releases](https://github.com/satoshiinu2/IslandRadiusFix8/releases)
+[Releases](https://github.com/satoshiinu2/LilIsla8/releases)
 (`iphoneos-arm64` for rootless, `iphoneos-arm` for rootful) and
-install it with your package manager. Requires a tweak that enables
-the Dynamic Island on your device, such as VisibleIsland.
+install it with your package manager. To enable the Dynamic Island
+itself, use the MobileGestalt section in Settings (below), or a
+tweak such as VisibleIsland.
+
+## MobileGestalt editor
+
+Settings → LilIsla8 → MobileGestalt is a simple MobileGestalt
+editor: it only writes `ArtworkDeviceSubType` in the MobileGestalt
+cache plist. For full MobileGestalt editing, use a dedicated tweak.
+
+- **2556** (iPhone 14 Pro) makes iOS itself show the Dynamic Island.
+- **2436** enables iPhone X gestures without the island.
+- **2796** is the iPhone 14 Pro Max island layout.
+
+The original value is backed up the first time you apply, and
+**Restore Original Subtype** puts it back. Applying resprings.
 
 ## Build
 

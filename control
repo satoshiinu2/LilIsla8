@@ -1,9 +1,11 @@
-Package: com.satoshiinu.islandradiusfix8
-Name: IslandRadiusFix8
-Version: 1.0.1
+Package: com.satoshiinu.lilisla8
+Name: LilIsla8
+Version: 1.0.0
 Architecture: iphoneos-arm
-Description: Fixes the Dynamic Island shape on devices without a hardware island: caps the expanded corner radius so it stays a rounded rectangle instead of a capsule, and fixes the square compact island when nothing is playing. Adjustable from Settings.
+Description: Dynamic Island for home-button iPhones: enables the island via a simple MobileGestalt editor in Settings, caps the expanded corner radius, and hides the square compact curtain. Adjustable from Settings.
 Maintainer: satoshiinu
 Author: satoshiinu
 Section: Tweaks
 Depends: mobilesubstrate (>= 0.9.5000), preferenceloader
+Conflicts: com.satoshiinu.islandradiusfix8
+Replaces: com.satoshiinu.islandradiusfix8

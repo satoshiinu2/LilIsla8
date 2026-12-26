@@ -12,7 +12,7 @@ export THEOS="${THEOS:-$HOME/workspace/theos}"
 export PATH="$HOME/workspace/bin:$PATH"
 export COMPILER_PATH="$HOME/workspace/bin"
 
-BUILD=/tmp/islandradiusfix8-build
+BUILD=/tmp/lilisla8-build
 rm -rf "$BUILD"
 mkdir -p "$BUILD"
 cp -r . "$BUILD/"

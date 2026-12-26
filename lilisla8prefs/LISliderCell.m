@@ -1,33 +1,33 @@
-#import "IRFSliderCell.h"
+#import "LISliderCell.h"
 #import <Preferences/PSSpecifier.h>
 
-@interface IRFSliderCell ()
-@property (nonatomic, strong) UILabel *irfTitleLabel;
-@property (nonatomic, strong) UILabel *irfValueLabel;
+@interface LISliderCell ()
+@property (nonatomic, strong) UILabel *liTitleLabel;
+@property (nonatomic, strong) UILabel *liValueLabel;
 @end
 
-@implementation IRFSliderCell
+@implementation LISliderCell
 
 - (instancetype)initWithStyle:(UITableViewCellStyle)style reuseIdentifier:(NSString *)reuseIdentifier specifier:(PSSpecifier *)specifier {
     self = [super initWithStyle:style reuseIdentifier:reuseIdentifier specifier:specifier];
     if (self) {
-        _irfTitleLabel = [[UILabel alloc] init];
-        _irfTitleLabel.font = [UIFont systemFontOfSize:16.0];
-        _irfTitleLabel.textColor = [UIColor labelColor];
-        [self.contentView addSubview:_irfTitleLabel];
+        _liTitleLabel = [[UILabel alloc] init];
+        _liTitleLabel.font = [UIFont systemFontOfSize:16.0];
+        _liTitleLabel.textColor = [UIColor labelColor];
+        [self.contentView addSubview:_liTitleLabel];
 
-        _irfValueLabel = [[UILabel alloc] init];
-        _irfValueLabel.font = [UIFont systemFontOfSize:16.0];
-        _irfValueLabel.textColor = [UIColor secondaryLabelColor];
-        _irfValueLabel.textAlignment = NSTextAlignmentRight;
-        [self.contentView addSubview:_irfValueLabel];
+        _liValueLabel = [[UILabel alloc] init];
+        _liValueLabel.font = [UIFont systemFontOfSize:16.0];
+        _liValueLabel.textColor = [UIColor secondaryLabelColor];
+        _liValueLabel.textAlignment = NSTextAlignmentRight;
+        [self.contentView addSubview:_liValueLabel];
     }
     return self;
 }
 
 - (void)refreshCellContentsWithSpecifier:(PSSpecifier *)specifier {
     [super refreshCellContentsWithSpecifier:specifier];
-    self.irfTitleLabel.text = specifier.name;
+    self.liTitleLabel.text = specifier.name;
     [self updateValueLabel];
 }
 
@@ -38,7 +38,7 @@
 
 - (void)updateValueLabel {
     UISlider *slider = (UISlider *)self.control;
-    self.irfValueLabel.text = slider ? [NSString stringWithFormat:@"%.0f", slider.value] : nil;
+    self.liValueLabel.text = slider ? [NSString stringWithFormat:@"%.0f", slider.value] : nil;
 }
 
 - (void)layoutSubviews {
@@ -46,8 +46,8 @@
     CGFloat width = self.contentView.bounds.size.width;
     CGFloat margin = 16.0;
     CGFloat valueWidth = 56.0;
-    self.irfTitleLabel.frame = CGRectMake(margin, 5.0, width - 2.0 * margin - valueWidth, 20.0);
-    self.irfValueLabel.frame = CGRectMake(width - margin - valueWidth, 5.0, valueWidth, 20.0);
+    self.liTitleLabel.frame = CGRectMake(margin, 5.0, width - 2.0 * margin - valueWidth, 20.0);
+    self.liValueLabel.frame = CGRectMake(width - margin - valueWidth, 5.0, valueWidth, 20.0);
     self.control.frame = CGRectMake(margin, 32.0, width - 2.0 * margin, 30.0);
     // The stock title label is unused by this layout; keep it out of
     // the way in case a future iOS starts drawing it again.

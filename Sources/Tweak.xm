@@ -1,7 +1,7 @@
 #import <UIKit/UIKit.h>
 #import <QuartzCore/QuartzCore.h>
 
-// IslandRadiusFix8
+// LilIsla8
 //
 // On devices without a hardware Dynamic Island (e.g. iPhone 8 with
 // VisibleIsland), SpringBoard's SystemAperture sets the expanded
@@ -22,18 +22,19 @@
 // from outside afterwards crashes SpringBoard (verified with Frida
 // on iOS 16.7.11).
 
-static NSString *const IRFPrefsDomain = @"com.satoshiinu.islandradiusfix8";
-static NSString *const IRFPrefsChangedNotification = @"com.satoshiinu.islandradiusfix8/prefschanged";
+static NSString *const LIPrefsDomain = @"com.satoshiinu.lilisla8";
+static NSString *const LIPrefsChangedNotification = @"com.satoshiinu.lilisla8/prefschanged";
 
-static const CGFloat IRFDefaultCapRadius = 44.0;
-static const CGFloat IRFMaxCapRadius = 80.0;
+static const CGFloat LIDefaultCapRadius = 44.0;
+static const CGFloat LIMaxCapRadius = 80.0;
 
-static BOOL IRFEnabled = YES;
-static BOOL IRFFixSquareCompact = YES;
-static CGFloat IRFCapRadius = IRFDefaultCapRadius;
+static BOOL LIEnabled = YES;
+static BOOL LIFixExpanded = YES;
+static BOOL LIFixSquareCompact = YES;
+static CGFloat LICapRadius = LIDefaultCapRadius;
 
-static NSDictionary *IRFLoadPrefsDictionary(void) {
-    NSString *fileName = [IRFPrefsDomain stringByAppendingPathExtension:@"plist"];
+static NSDictionary *LILoadPrefsDictionary(void) {
+    NSString *fileName = [LIPrefsDomain stringByAppendingPathExtension:@"plist"];
     NSArray<NSString *> *paths = @[
         [@"/var/jb/var/mobile/Library/Preferences" stringByAppendingPathComponent:fileName],
         [@"/var/mobile/Library/Preferences" stringByAppendingPathComponent:fileName],
@@ -46,34 +47,37 @@ static NSDictionary *IRFLoadPrefsDictionary(void) {
             break;
         }
     }
-    NSDictionary *fromSuite = [[[NSUserDefaults alloc] initWithSuiteName:IRFPrefsDomain] dictionaryRepresentation];
+    NSDictionary *fromSuite = [[[NSUserDefaults alloc] initWithSuiteName:LIPrefsDomain] dictionaryRepresentation];
     [merged addEntriesFromDictionary:fromSuite];
     return merged;
 }
 
-static void IRFReloadPrefs(void) {
-    NSDictionary *prefs = IRFLoadPrefsDictionary();
+static void LIReloadPrefs(void) {
+    NSDictionary *prefs = LILoadPrefsDictionary();
 
     NSNumber *enabled = prefs[@"enabled"];
-    IRFEnabled = enabled ? enabled.boolValue : YES;
+    LIEnabled = enabled ? enabled.boolValue : YES;
+
+    NSNumber *fixExpanded = prefs[@"fixExpanded"];
+    LIFixExpanded = fixExpanded ? fixExpanded.boolValue : YES;
 
     NSNumber *fixSquareCompact = prefs[@"fixSquareCompact"];
-    IRFFixSquareCompact = fixSquareCompact ? fixSquareCompact.boolValue : YES;
+    LIFixSquareCompact = fixSquareCompact ? fixSquareCompact.boolValue : YES;
 
     NSNumber *cap = prefs[@"capRadius"];
-    CGFloat value = cap ? (CGFloat)cap.doubleValue : IRFDefaultCapRadius;
-    IRFCapRadius = MIN(MAX(value, 0.0), IRFMaxCapRadius);
+    CGFloat value = cap ? (CGFloat)cap.doubleValue : LIDefaultCapRadius;
+    LICapRadius = MIN(MAX(value, 0.0), LIMaxCapRadius);
 }
 
-static void IRFPrefsChanged(CFNotificationCenterRef center, void *observer, CFStringRef name, const void *object, CFDictionaryRef userInfo) {
-    IRFReloadPrefs();
+static void LIPrefsChanged(CFNotificationCenterRef center, void *observer, CFStringRef name, const void *object, CFDictionaryRef userInfo) {
+    LIReloadPrefs();
 }
 
 // Views that make up the expanded SystemAperture presentation, as
 // observed on iOS 16.7.11: the container, its content view, the
 // backdrop/keyline views and the gain map views all receive a corner
 // radius of half the presentation height.
-static BOOL IRFIsApertureClassName(NSString *className) {
+static BOOL LIIsApertureClassName(NSString *className) {
     static NSSet<NSString *> *classNames = nil;
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
@@ -93,7 +97,7 @@ static BOOL IRFIsApertureClassName(NSString *className) {
 // Plain UIViews inside the aperture hierarchy also carry the large
 // radius. They are only clamped when they actually live under an
 // SBSystemApertureWindow, so unrelated SpringBoard UI is untouched.
-static BOOL IRFIsInApertureWindow(UIView *view) {
+static BOOL LIIsInApertureWindow(UIView *view) {
     for (UIView *current = view; current != nil; current = current.superview) {
         if ([NSStringFromClass([current class]) containsString:@"SystemApertureWindow"]) {
             return YES;
@@ -102,23 +106,21 @@ static BOOL IRFIsInApertureWindow(UIView *view) {
     return NO;
 }
 
+@interface _SBSystemApertureMagiciansCurtainView : UIView
+@end
+
+%group LilIsla8
+
 %hook CALayer
 
 - (void)setCornerRadius:(CGFloat)radius {
-    if (IRFEnabled && (radius > IRFCapRadius || (radius < 0 && IRFFixSquareCompact))) {
+    if (LIEnabled && LIFixExpanded && radius > LICapRadius) {
         id delegate = self.delegate;
         if ([delegate isKindOfClass:[UIView class]]) {
             UIView *view = (UIView *)delegate;
-            if (IRFIsApertureClassName(NSStringFromClass([view class])) ||
-                ([view isMemberOfClass:[UIView class]] && IRFIsInApertureWindow(view))) {
-                if (radius > IRFCapRadius) {
-                    radius = IRFCapRadius;
-                } else {
-                    // Negative radius (the compact curtain on
-                    // non-notch devices) renders as square corners.
-                    // Half the height restores the pill shape.
-                    radius = MIN(view.bounds.size.height / 2.0, IRFCapRadius);
-                }
+            if (LIIsApertureClassName(NSStringFromClass([view class])) ||
+                ([view isMemberOfClass:[UIView class]] && LIIsInApertureWindow(view))) {
+                radius = LICapRadius;
             }
         }
     }
@@ -127,7 +129,30 @@ static BOOL IRFIsInApertureWindow(UIView *view) {
 
 %end
 
+// The curtain ("shitaji") behind the compact pill keeps a negative
+// corner radius (-11.33) on non-notch devices and renders as a
+// square. Hiding it while compact leaves the container/gain-map
+// pill (radius 18.33) as the visible shape. Expanded presentations
+// keep the curtain.
+%hook _SBSystemApertureMagiciansCurtainView
+
+- (void)layoutSubviews {
+    %orig;
+    if (LIEnabled && LIFixSquareCompact) {
+        self.hidden = self.bounds.size.height < 60.0;
+    }
+}
+
+%end
+
+%end
+
 %ctor {
-    IRFReloadPrefs();
-    CFNotificationCenterAddObserver(CFNotificationCenterGetDarwinNotifyCenter(), NULL, IRFPrefsChanged, (CFStringRef)IRFPrefsChangedNotification, NULL, CFNotificationSuspensionBehaviorDeliverImmediately);
+    LIReloadPrefs();
+    CFNotificationCenterAddObserver(CFNotificationCenterGetDarwinNotifyCenter(), NULL, LIPrefsChanged, (CFStringRef)LIPrefsChangedNotification, NULL, CFNotificationSuspensionBehaviorDeliverImmediately);
+    // Immediate installation: the compact curtain radius is set
+    // during the first layout, before any delayed hook could catch
+    // it. The SpringBoard hang that motivated delaying turned out
+    // to be another tweak deadlocking daemons, not this hook.
+    %init(LilIsla8);
 }

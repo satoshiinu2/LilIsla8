@@ -7,5 +7,5 @@
 // specifier's title with the current value on top, the slider below.
 // Specifiers using it should not set showValue (the value is drawn
 // here, as an integer) and should give the cell a height of 68.
-@interface IRFSliderCell : PSSliderTableCell
+@interface LISliderCell : PSSliderTableCell
 @end

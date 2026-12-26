@@ -5,9 +5,9 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>English</string>
 	<key>CFBundleExecutable</key>
-	<string>IslandRadiusFix8Prefs</string>
+	<string>LilIsla8Prefs</string>
 	<key>CFBundleIdentifier</key>
-	<string>com.satoshiinu.islandradiusfix8prefs</string>
+	<string>com.satoshiinu.lilisla8prefs</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundlePackageType</key>
@@ -19,6 +19,6 @@
 	<key>CFBundleVersion</key>
 	<string>1.0.0</string>
 	<key>NSPrincipalClass</key>
-	<string>IRFPrefsRootListController</string>
+	<string>LIPrefsRootListController</string>
 </dict>
 </plist>

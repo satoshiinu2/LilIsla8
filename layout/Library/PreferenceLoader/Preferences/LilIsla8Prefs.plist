@@ -1,0 +1,10 @@
+{
+	entry = {
+		bundle = LilIsla8Prefs;
+		cell = PSLinkCell;
+		detail = "LIPrefsRootListController";
+		icon = "icon.png";
+		isController = YES;
+		label = LilIsla8;
+	};
+}

@@ -1,0 +1,10 @@
+#!/bin/sh
+# ligestalt edits the MobileGestalt cache plist for the Settings
+# prefs bundle, which cannot write it from the Preferences sandbox.
+for helper in /var/jb/usr/bin/ligestalt /usr/bin/ligestalt; do
+	if [ -f "$helper" ]; then
+		chown root:wheel "$helper"
+		chmod 6755 "$helper"
+	fi
+done
+exit 0

@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>items</key>
+	<array>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>Option to enable the Dynamic Island itself: this is a simple MobileGestalt editor that only writes ArtworkDeviceSubType in the MobileGestalt cache plist. For full MobileGestalt editing, use a dedicated tweak. 2556 (iPhone 14 Pro) makes iOS itself show the Dynamic Island, so VisibleIsland is not needed. 2436 enables iPhone X gestures without the island. The original value is backed up the first time you apply, and Restore puts it back. Applying resprings.</string>
+			<key>label</key>
+			<string>Dynamic Island</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSStaticTextCell</string>
+			<key>id</key>
+			<string>gestaltCurrent</string>
+			<key>label</key>
+			<string>Current Subtype: unknown</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>default</key>
+			<integer>2556</integer>
+			<key>defaults</key>
+			<string>com.satoshiinu.lilisla8</string>
+			<key>detail</key>
+			<string>PSListItemsController</string>
+			<key>key</key>
+			<string>gestaltSubtype</string>
+			<key>label</key>
+			<string>Device Subtype</string>
+			<key>validTitles</key>
+			<array>
+				<string>2436 — iPhone X gestures</string>
+				<string>2556 — Dynamic Island (14 Pro)</string>
+				<string>2796 — Dynamic Island (14 Pro Max)</string>
+			</array>
+			<key>validValues</key>
+			<array>
+				<integer>2436</integer>
+				<integer>2556</integer>
+				<integer>2796</integer>
+			</array>
+		</dict>
+		<dict>
+			<key>action</key>
+			<string>applyGestaltSubtype</string>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>Apply Subtype &amp; Respring</string>
+		</dict>
+		<dict>
+			<key>action</key>
+			<string>restoreGestaltSubtype</string>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>Restore Original Subtype</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>Fix Expanded Island caps the corner radius of the expanded Dynamic Island so it stays a rounded rectangle instead of a capsule. Fix Square Compact Island hides the curtain behind the compact pill, whose negative corner radius renders as square corners on non-notch devices. Cap changes apply the next time the island expands.</string>
+			<key>label</key>
+			<string>Fixes</string>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.satoshiinu.lilisla8/prefschanged</string>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.satoshiinu.lilisla8</string>
+			<key>key</key>
+			<string>enabled</string>
+			<key>label</key>
+			<string>Enabled</string>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.satoshiinu.lilisla8/prefschanged</string>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.satoshiinu.lilisla8</string>
+			<key>key</key>
+			<string>fixExpanded</string>
+			<key>label</key>
+			<string>Fix Expanded Island</string>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.satoshiinu.lilisla8/prefschanged</string>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.satoshiinu.lilisla8</string>
+			<key>key</key>
+			<string>fixSquareCompact</string>
+			<key>label</key>
+			<string>Fix Square Compact Island</string>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.satoshiinu.lilisla8/prefschanged</string>
+			<key>cell</key>
+			<string>PSSliderCell</string>
+			<key>cellClass</key>
+			<string>LISliderCell</string>
+			<key>default</key>
+			<real>44.0</real>
+			<key>defaults</key>
+			<string>com.satoshiinu.lilisla8</string>
+			<key>height</key>
+			<real>68.0</real>
+			<key>key</key>
+			<string>capRadius</string>
+			<key>label</key>
+			<string>Expanded Corner Radius Cap (pt)</string>
+			<key>max</key>
+			<real>80.0</real>
+			<key>min</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>action</key>
+			<string>respring</string>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>Respring</string>
+		</dict>
+		<dict>
+			<key>action</key>
+			<string>openGitHub</string>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>GitHub</string>
+		</dict>
+	</array>
+	<key>title</key>
+	<string>LilIsla8</string>
+</dict>
+</plist>
