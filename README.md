@@ -18,7 +18,7 @@ into a full island tweak.
 
 | Before | After |
 | --- | --- |
-| ![Before](docs/before.png) | ![After](docs/after.png) |
+| ![Before](docs/before.jpg) | ![After](docs/after.jpg) |
 
 ## Install
 
